@@ -1,0 +1,31 @@
+// ASCII Apple logos, embedded byte-for-byte.
+let appleArt = #"""
+                    :dOM,
+                  ;MMMMO
+                 cMMMMx.
+                .MMMd:
+       .:cddc;,  ...:cdddc;,
+     ;OMMMMMMMMMMOMMMMMMMMMMMd.
+   .OMMMMMMMMMMMMMMMMMMMMMMMMd,
+   OMMMMMMMMMMMMMMMMMMMMMMMO.
+  ;MMMMMMMMMMMMMMMMMMMMMMMM.
+  dMMMMMMMMMMMMMMMMMMMMMMMO
+  cMMMMMMMMMMMMMMMMMMMMMMMM.
+  :MMMMMMMMMMMMMMMMMMMMMMMMx.
+   OMMMMMMMMMMMMMMMMMMMMMMMMMc.
+   ,MMMMMMMMMMMMMMMMMMMMMMMMMMM:
+    :MMMMMMMMMMMMMMMMMMMMMMMMMd
+     ,MMMMMMMMMMMMMMMMMMMMMMMc
+      .dMMMMMMMMMMMMMMMMMMMO,
+        ,dMMMOd;:,:;cOMMMx;
+"""#
+
+let appleSmallArt = #"""
+       :Od
+   .:,.dd:,
+ .OMMMMMMMMx
+ dMMMMMMMMM
+ cMMMMMMMMM:
+  OMMMMMMMMM:
+   dMMOxOMO:
+"""#
