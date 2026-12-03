@@ -2,10 +2,24 @@
 
 A fastfetch-style system summary for macOS, written in Swift with no dependencies. Colors follow your macOS accent color. Output is plain text without logo or colors when piped or when `NO_COLOR` is set.
 
+![aboutmac --animate](docs/animate.gif)
+
+`--logo icon` draws your Mac's own device icon:
+
+![aboutmac --logo icon](docs/icon.png)
+
+`--live` keeps running like `top`, with CPU and network traffic:
+
+![aboutmac --live](docs/live.gif)
+
+## Install
+
 ```sh
 swift build -c release
 mkdir -p ~/.local/bin && cp .build/release/aboutmac ~/.local/bin/aboutmac
 ```
+
+## Usage
 
 Flags: `--logo <value>`, `--no-logo` (same as `--logo none`), `--animate`, `--no-animate`, `--live`, `--copy`, `--help`, `--version`. The env var `ABOUTMAC_LOGO` sets the logo too; the flag wins.
 
@@ -23,3 +37,5 @@ Animation (needs a color terminal; piped output stays plain):
 - `--copy` copies the plain report (no colors, logo or bars) to the clipboard, then prints as usual. With `--live` the confirmation line is printed after you quit.
 
 Wi-Fi shows the SSID only when macOS exposes it. To allow that, run `sudo ipconfig setverbose 1` yourself.
+
+The recordings were made with [agg](https://github.com/asciinema/agg). The user, host and IP in them are placeholders.
