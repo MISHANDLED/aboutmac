@@ -14,13 +14,15 @@ A fastfetch-style system summary for macOS, written in Swift with no dependencie
 
 ## Install
 
-With Homebrew (Apple silicon, macOS 14 or later):
+aboutmac runs on Apple silicon Macs with macOS 14 or later.
+
+With Homebrew:
 
 ```sh
 brew install MISHANDLED/tap/aboutmac
 ```
 
-From source (any Mac with Xcode 16 or later, Intel too):
+From source (Xcode 16 or later):
 
 ```sh
 git clone https://github.com/MISHANDLED/aboutmac && cd aboutmac
