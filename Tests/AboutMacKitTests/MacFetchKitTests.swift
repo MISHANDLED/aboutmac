@@ -1,7 +1,7 @@
 import Foundation
 import ImageIO
 import Testing
-@testable import MacFetchKit
+@testable import AboutMacKit
 
 @Test func barFillCount() {
     #expect(filledCells(0) == 0)
@@ -102,7 +102,7 @@ import Testing
 }
 
 @Test func gifFrameDelays() throws {
-    let url = FileManager.default.temporaryDirectory.appendingPathComponent("macfetch-test-\(UUID().uuidString).gif")
+    let url = FileManager.default.temporaryDirectory.appendingPathComponent("aboutmac-test-\(UUID().uuidString).gif")
     defer { try? FileManager.default.removeItem(at: url) }
     let dest = try #require(CGImageDestinationCreateWithURL(url as CFURL, "com.compuserve.gif" as CFString, 3, nil))
     for (i, d) in [0.05, 0.01, 0.2].enumerated() {

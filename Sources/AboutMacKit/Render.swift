@@ -118,9 +118,9 @@ func compose(info: [String], logos: [LogoSet], accent: RGB, painter p: Painter, 
 }
 
 let usage = """
-usage: macfetch [--logo <value>] [--no-logo] [--animate] [--no-animate] [--live] [--copy] [--help] [--version]
+usage: aboutmac [--logo <value>] [--no-logo] [--animate] [--no-animate] [--live] [--copy] [--help] [--version]
 
---logo values (or env MACFETCH_LOGO; the flag wins):
+--logo values (or env ABOUTMAC_LOGO; the flag wins):
   apple        ASCII Apple in the six classic stripes (default)
   apple-small  smaller ASCII Apple
   icon         this Mac's device icon
@@ -130,7 +130,7 @@ usage: macfetch [--logo <value>] [--no-logo] [--animate] [--no-animate] [--live]
                An animated GIF, APNG or WebP plays with --animate. A text file split by lines of --- is
                an animated logo (first line fps=N sets the rate, default 10).
 
---animate (or env MACFETCH_ANIMATE=1) plays a short intro on a color terminal. --no-animate wins.
+--animate (or env ABOUTMAC_ANIMATE=1) plays a short intro on a color terminal. --no-animate wins.
 --live keeps running like top on a color terminal (alternate screen): memory, CPU, traffic and the rest refresh,
   bars ease to new values, animated logos loop. q, Esc or Ctrl-C quits.
 --copy copies the plain report (no colors, logo or bars) to the clipboard, then prints as usual.
@@ -139,9 +139,9 @@ Wi-Fi shows the SSID only when macOS exposes it. To allow it: sudo ipconfig setv
 """
 
 @MainActor
-public func runMacFetch(_ args: [String]) async -> Int32 {
-    var choice = ProcessInfo.processInfo.environment["MACFETCH_LOGO"].flatMap { $0.isEmpty ? nil : $0 } ?? "apple"
-    var animate = ProcessInfo.processInfo.environment["MACFETCH_ANIMATE"] == "1", noAnimate = false
+public func runAboutMac(_ args: [String]) async -> Int32 {
+    var choice = ProcessInfo.processInfo.environment["ABOUTMAC_LOGO"].flatMap { $0.isEmpty ? nil : $0 } ?? "apple"
+    var animate = ProcessInfo.processInfo.environment["ABOUTMAC_ANIMATE"] == "1", noAnimate = false
     var live = false
     var copy = false
     var it = args.dropFirst().makeIterator()
@@ -155,14 +155,14 @@ public func runMacFetch(_ args: [String]) async -> Int32 {
         case "--logo":
             guard let v = it.next() else { FileHandle.standardError.write(Data((usage + "\n").utf8)); return 2 }
             choice = v
-        case "--version": print("macfetch 0.3.0"); return 0
+        case "--version": print("aboutmac 0.3.0"); return 0
         case "--help": print(usage); return 0
         default: FileHandle.standardError.write(Data((usage + "\n").utf8)); return 2
         }
     }
     let painter = Painter.detect(isTTY: isatty(STDOUT_FILENO) != 0, env: ProcessInfo.processInfo.environment)
     if live && painter.mode == .none {
-        FileHandle.standardError.write(Data("macfetch: --live needs a color terminal\n".utf8))
+        FileHandle.standardError.write(Data("aboutmac: --live needs a color terminal\n".utf8))
         return 2
     }
     // No-color or non-TTY output never has a logo, so skip loading it.
@@ -188,7 +188,7 @@ func copyToClipboard(_ text: String) -> Bool {
 func copyNote(copy: Bool, ok: Bool) -> Int32 {
     guard copy else { return 0 }
     let p = Painter.detect(isTTY: isatty(STDERR_FILENO) != 0, env: ProcessInfo.processInfo.environment)
-    let msg = ok ? p.paint("✓ Copied to clipboard", Palette.gray) : "macfetch: could not write to the clipboard"
+    let msg = ok ? p.paint("✓ Copied to clipboard", Palette.gray) : "aboutmac: could not write to the clipboard"
     FileHandle.standardError.write(Data((msg + "\n").utf8))
     return ok ? 0 : 1
 }

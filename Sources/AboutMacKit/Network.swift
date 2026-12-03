@@ -28,7 +28,7 @@ public func parseSSID(_ summary: String) -> String? {
 }
 
 func primaryInterface() -> String? {
-    guard let store = SCDynamicStoreCreate(nil, "macfetch" as CFString, nil, nil),
+    guard let store = SCDynamicStoreCreate(nil, "aboutmac" as CFString, nil, nil),
           let global = SCDynamicStoreCopyValue(store, "State:/Network/Global/IPv4" as CFString) as? [String: Any]
     else { return nil }
     return global["PrimaryInterface"] as? String

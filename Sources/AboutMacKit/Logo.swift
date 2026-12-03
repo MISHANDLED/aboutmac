@@ -11,7 +11,7 @@ public enum LogoKind: Equatable, Sendable {
 
 let imageExtensions: Set<String> = ["png", "jpg", "jpeg", "heic", "gif", "tiff", "webp", "icns"]
 
-/// Maps a `--logo` / MACFETCH_LOGO value to a kind. Anything unknown is a file path.
+/// Maps a `--logo` / ABOUTMAC_LOGO value to a kind. Anything unknown is a file path.
 public func resolveLogo(_ value: String) -> LogoKind {
     switch value {
     case "apple": return .apple
@@ -115,7 +115,7 @@ func loadLogos(_ value: String, model: String?) -> [LogoSet] {
         }
         if let img = NSImage(contentsOfFile: path), let c = renderImage(img, maxRows: 20) { return [LogoSet(.cells(c))] }
         kind = .apple
-        FileHandle.standardError.write(Data("macfetch: cannot read logo \(value), using apple\n".utf8))
+        FileHandle.standardError.write(Data("aboutmac: cannot read logo \(value), using apple\n".utf8))
     case .text(let path):
         if let data = FileManager.default.contents(atPath: path), var s = String(data: data, encoding: .utf8) {
             if s.hasSuffix("\n") { s.removeLast() }
@@ -128,7 +128,7 @@ func loadLogos(_ value: String, model: String?) -> [LogoSet] {
             return [LogoSet(frames: logos, delays: Array(repeating: 1 / fps, count: logos.count))]
         }
         kind = .apple
-        FileHandle.standardError.write(Data("macfetch: cannot read logo \(value), using apple\n".utf8))
+        FileHandle.standardError.write(Data("aboutmac: cannot read logo \(value), using apple\n".utf8))
     default: break
     }
     switch kind {

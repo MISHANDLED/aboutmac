@@ -2,14 +2,14 @@
 import PackageDescription
 
 let package = Package(
-    name: "macfetch",
+    name: "aboutmac",
     platforms: [.macOS(.v14)],
     targets: [
-        .target(name: "MacFetchKit"),
-        .executableTarget(name: "macfetch", dependencies: ["MacFetchKit"]),
+        .target(name: "AboutMacKit"),
+        .executableTarget(name: "aboutmac", dependencies: ["AboutMacKit"]),
         .testTarget(
-            name: "MacFetchKitTests",
-            dependencies: ["MacFetchKit"],
+            name: "AboutMacKitTests",
+            dependencies: ["AboutMacKit"],
             resources: [.copy("Fixtures")]
         ),
     ]
